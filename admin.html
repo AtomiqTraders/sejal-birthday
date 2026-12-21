@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Sejal's Birthday Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- Passcode Lock Screen -->
+  <div id="admin-lock" class="admin-lock">
+    <form id="login-form" class="lock-card">
+      <div class="lock-badge">Admin Studio</div>
+      <h1>Welcome Back, Ankush</h1>
+      <p>Enter your admin passcode to edit photos, music, words, challenges, and countdown.</p>
+      <div class="field">
+        <label for="passcode-input">Passcode</label>
+        <input id="passcode-input" type="password" placeholder="Enter passcode" autocomplete="current-password" required />
+      </div>
+      <p id="login-error" class="error-text" aria-live="polite"></p>
+      <button class="btn btn-primary full" type="submit">Unlock Admin Panel</button>
+      <p class="lock-hint">Default passcode: <code>1402</code> (changeable inside Security tab)</p>
+      <a href="./index.html" class="back-link">&larr; Back to Sejal&rsquo;s Website</a>
+    </form>
+  </div>
+
+  <!-- Main Admin Dashboard -->
+  <div id="admin-app" class="admin-app hidden">
+    <header class="admin-header">
+      <div class="admin-brand">
+        <span class="dot">&hearts;</span>
+        <div>
+          <strong>Birthday Admin Panel</strong>
+          <small>Control photos, music, words, countdown &amp; challenges</small>
+        </div>
+      </div>
+      <div class="admin-top-actions">
+        <a href="./index.html" class="btn btn-outline">Preview Live Site &nearr;</a>
+        <button id="save-all-btn" class="btn btn-primary" type="button">Save All Changes</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- Sidebar Tabs -->
+      <aside class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab-btn active" type="button" data-tab="texts">Words &amp; Love Letter</button>
+        <button class="tab-btn" type="button" data-tab="countdown">Countdown Editor</button>
+        <button class="tab-btn" type="button" data-tab="photos">Photo Gallery</button>
+        <button class="tab-btn" type="button" data-tab="music">Background Music</button>
+        <button class="tab-btn" type="button" data-tab="challenges">Challenges &amp; Gifts</button>
+        <button class="tab-btn" type="button" data-tab="publish">Publish &amp; Security</button>
+      </aside>
+
+      <!-- Panels -->
+      <main class="admin-panels">
+        <!-- TAB 1: WORDS & LOVE LETTER -->
+        <section class="panel active" id="tab-texts">
+          <div class="panel-head">
+            <h2>Names, Words &amp; Love Letter</h2>
+            <p>Fix typos, rewrite greetings, or customize every word Sejal sees.</p>
+          </div>
+
+          <div class="card-grid two">
+            <div class="admin-card">
+              <h3>Names &amp; Branding</h3>
+              <div class="field">
+                <label for="in-her-name">Girlfriend&rsquo;s Name</label>
+                <input id="in-her-name" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-my-name">Your Name</label>
+                <input id="in-my-name" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-brand-logo">Header Logo Text</label>
+                <input id="in-brand-logo" type="text" />
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h3>Welcome Curtain &amp; Hero</h3>
+              <div class="field">
+                <label for="in-welcome-kicker">Welcome Kicker</label>
+                <input id="in-welcome-kicker" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-welcome-sub">Welcome Subtitle</label>
+                <input id="in-welcome-sub" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-hero-badge">Hero Badge</label>
+                <input id="in-hero-badge" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-hero-prefix">Hero Greeting Prefix</label>
+                <input id="in-hero-prefix" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-hero-sub">Hero Subtitle</label>
+                <textarea id="in-hero-sub" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Love Letter Editor</h3>
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-letter-heading">Section Heading</label>
+                <input id="in-letter-heading" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-letter-date">Letter Top Label</label>
+                <input id="in-letter-date" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-letter-salutation">Salutation</label>
+                <input id="in-letter-salutation" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-letter-signoff">Sign-off Line</label>
+                <input id="in-letter-signoff" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="in-letter-paragraphs">Letter Paragraphs (separate paragraphs with a blank line)</label>
+              <textarea id="in-letter-paragraphs" rows="8"></textarea>
+            </div>
+            <div class="field">
+              <label for="in-letter-signature">Signature</label>
+              <input id="in-letter-signature" type="text" />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Finale Slide Text</h3>
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-finale-heading">Finale Heading</label>
+                <input id="in-finale-heading" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-finale-note">Footer Script Note</label>
+                <input id="in-finale-note" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="in-finale-msg">Finale Message</label>
+              <textarea id="in-finale-msg" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: COUNTDOWN EDITOR -->
+        <section class="panel" id="tab-countdown">
+          <div class="panel-head">
+            <h2>Birthday Countdown Settings</h2>
+            <p>Set Sejal&rsquo;s exact birthday date, midnight/custom time, and celebration banner.</p>
+          </div>
+
+          <div class="admin-card">
+            <div class="card-grid four">
+              <div class="field">
+                <label for="in-cd-month">Month (1&ndash;12)</label>
+                <input id="in-cd-month" type="number" min="1" max="12" />
+              </div>
+              <div class="field">
+                <label for="in-cd-day">Day (1&ndash;31)</label>
+                <input id="in-cd-day" type="number" min="1" max="31" />
+              </div>
+              <div class="field">
+                <label for="in-cd-hour">Hour (0&ndash;23)</label>
+                <input id="in-cd-hour" type="number" min="0" max="23" />
+              </div>
+              <div class="field">
+                <label for="in-cd-minute">Minute (0&ndash;59)</label>
+                <input id="in-cd-minute" type="number" min="0" max="59" />
+              </div>
+            </div>
+            <p id="cd-preview-note" class="helper-note"></p>
+          </div>
+
+          <div class="admin-card">
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-cd-heading">Countdown Heading</label>
+                <input id="in-cd-heading" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-cd-subtitle">Countdown Subtitle</label>
+                <input id="in-cd-subtitle" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-cd-banner-title">Birthday Day Banner Title</label>
+                <input id="in-cd-banner-title" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-cd-banner-msg">Birthday Day Banner Message</label>
+                <textarea id="in-cd-banner-msg" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PHOTO GALLERY -->
+        <section class="panel" id="tab-photos">
+          <div class="panel-head">
+            <h2>Photo Gallery Manager</h2>
+            <p>Upload real photos from your device, paste image URLs, edit captions, reorder, or delete.</p>
+          </div>
+
+          <div class="admin-card">
+            <h3>Add New Photo</h3>
+            <div class="card-grid two">
+              <div class="field">
+                <label for="new-photo-file">Upload Photo From Device</label>
+                <input id="new-photo-file" type="file" accept="image/*" />
+              </div>
+              <div class="field">
+                <label for="new-photo-url">Or Paste Image URL</label>
+                <input id="new-photo-url" type="text" placeholder="https://... or ./assets/photos/my-pic.jpg" />
+              </div>
+              <div class="field">
+                <label for="new-photo-date">Chapter / Date Label</label>
+                <input id="new-photo-date" type="text" placeholder="Chapter VII" />
+              </div>
+              <div class="field">
+                <label for="new-photo-title">Photo Title</label>
+                <input id="new-photo-title" type="text" placeholder="Our Favorite Evening" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="new-photo-desc">Caption / Memory Note</label>
+              <input id="new-photo-desc" type="text" placeholder="Write a sweet memory..." />
+            </div>
+            <button id="add-photo-btn" class="btn btn-primary" type="button">+ Add Photo to Gallery</button>
+          </div>
+
+          <div id="admin-photo-list" class="photo-admin-list"></div>
+        </section>
+
+        <!-- TAB 4: BACKGROUND MUSIC -->
+        <section class="panel" id="tab-music">
+          <div class="panel-head">
+            <h2>Background Music Control</h2>
+            <p>Upload your favorite romantic MP3/audio file or use the built-in birthday music box.</p>
+          </div>
+
+          <div class="admin-card">
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-music-title">Track Title</label>
+                <input id="in-music-title" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-music-sub">Track Subtitle</label>
+                <input id="in-music-sub" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-music-mode">Playback Mode</label>
+                <select id="in-music-mode">
+                  <option value="auto">Auto (Play custom song if available, else Music Box)</option>
+                  <option value="custom">Custom Audio Only</option>
+                  <option value="synth">Built-in Romantic Music Box Only</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="in-music-url">Audio Path or URL</label>
+                <input id="in-music-url" type="text" placeholder="./assets/music/romantic-song.mp3" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in-music-file">Upload MP3 / Audio File From Device</label>
+              <input id="in-music-file" type="file" accept="audio/*" />
+              <small id="music-file-status" class="helper-note"></small>
+            </div>
+
+            <div class="audio-preview-row">
+              <audio id="admin-audio-preview" controls></audio>
+              <button id="clear-custom-audio-btn" class="btn btn-outline" type="button">Reset Audio to Default Path</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: CHALLENGES & GIFTS -->
+        <section class="panel" id="tab-challenges">
+          <div class="panel-head">
+            <h2>Challenges &amp; Gift Box Surprises</h2>
+            <p>Customize the mini-challenges between slides and edit every gift voucher.</p>
+          </div>
+
+          <div class="admin-card">
+            <label class="toggle-row">
+              <input id="in-require-challenges" type="checkbox" />
+              <span><strong>Require challenges to unlock next slide</strong> (turn off if you want free navigation)</span>
+            </label>
+
+            <div class="card-grid two" style="margin-top: 1rem;">
+              <div class="field">
+                <label for="in-c0-hearts">Slide 1: Heart Taps Required</label>
+                <input id="in-c0-hearts" type="number" min="1" max="15" />
+              </div>
+              <div class="field">
+                <label for="in-c2-views">Slide 3: Memories to Admire</label>
+                <input id="in-c2-views" type="number" min="1" max="12" />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Slide 2 Quiz Challenge</h3>
+            <div class="field">
+              <label for="in-quiz-prompt">Quiz Question</label>
+              <input id="in-quiz-prompt" type="text" />
+            </div>
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-quiz-opt0">Option 1</label>
+                <input id="in-quiz-opt0" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-quiz-opt1">Option 2</label>
+                <input id="in-quiz-opt1" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-quiz-opt2">Option 3</label>
+                <input id="in-quiz-opt2" type="text" />
+              </div>
+              <div class="field">
+                <label for="in-quiz-opt3">Option 4</label>
+                <input id="in-quiz-opt3" type="text" />
+              </div>
+            </div>
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-quiz-correct">Correct Option</label>
+                <select id="in-quiz-correct">
+                  <option value="0">Option 1</option>
+                  <option value="1">Option 2</option>
+                  <option value="2">Option 3</option>
+                  <option value="3">Option 4</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="in-quiz-hint">Wrong Answer Hint</label>
+                <input id="in-quiz-hint" type="text" />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="row-between">
+              <h3>Gift Box Surprises</h3>
+              <button id="add-surprise-btn" class="btn btn-outline" type="button">+ Add Surprise Card</button>
+            </div>
+            <div class="field" style="margin-top: 0.75rem;">
+              <label for="in-gift-badge">Gift Card Badge Label</label>
+              <input id="in-gift-badge" type="text" />
+            </div>
+            <div id="admin-surprises-list" class="surprises-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: PUBLISH & SECURITY -->
+        <section class="panel" id="tab-publish">
+          <div class="panel-head">
+            <h2>Publish to GitHub Pages &amp; Security</h2>
+            <p>
+              Edits save immediately in this browser. To make your photos, music, and words visible to Sejal on GitHub Pages, export <code>site-config.js</code> and replace <code>data/site-config.js</code> before pushing.
+            </p>
+          </div>
+
+          <div class="admin-card">
+            <h3>Publish Export</h3>
+            <div class="btn-row">
+              <button id="export-config-btn" class="btn btn-primary" type="button">
+                Download site-config.js for GitHub Pages
+              </button>
+              <button id="reset-defaults-btn" class="btn btn-danger" type="button">
+                Reset Everything to Defaults
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Admin Passcode</h3>
+            <div class="card-grid two">
+              <div class="field">
+                <label for="in-admin-passcode">New Admin Passcode</label>
+                <input id="in-admin-passcode" type="text" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data/site-config.js"></script>
+  <script src="./store.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

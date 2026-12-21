@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="g5" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ff4d8d" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#1a0712"/>
+      <stop offset="100%" stop-color="#060205"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g5)"/>
+  <circle cx="355" cy="245" r="72" fill="none" stroke="#ff4d8d" stroke-width="4" stroke-opacity="0.8"/>
+  <circle cx="445" cy="245" r="72" fill="none" stroke="#ffd6e7" stroke-width="4" stroke-opacity="0.75"/>
+  <text x="400" y="455" text-anchor="middle" fill="#ffd6e7" font-family="Georgia, serif" font-size="30" font-style="italic">Replace with Photo 5</text>
+  <text x="400" y="495" text-anchor="middle" fill="#c9a6b7" font-family="Arial, sans-serif" font-size="16">assets/photos/memory-5.svg</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="g4" cx="35%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ff4d8d" stop-opacity="0.4"/>
+      <stop offset="55%" stop-color="#220918"/>
+      <stop offset="100%" stop-color="#080307"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g4)"/>
+  <path d="M280 240 Q400 130 520 240 Q400 350 280 240 Z" fill="none" stroke="#ff85b3" stroke-width="3" stroke-opacity="0.7"/>
+  <circle cx="400" cy="240" r="28" fill="#ff4d8d"/>
+  <text x="400" y="455" text-anchor="middle" fill="#ffd6e7" font-family="Georgia, serif" font-size="30" font-style="italic">Replace with Photo 4</text>
+  <text x="400" y="495" text-anchor="middle" fill="#c9a6b7" font-family="Arial, sans-serif" font-size="16">assets/photos/memory-4.svg</text>
+</svg>

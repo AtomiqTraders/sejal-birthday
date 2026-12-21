@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sejal | From Ankush</title>
+  <meta name="description" content="A dark romantic birthday experience dedicated to Sejal, made with love by Ankush." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Romantic Background -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Welcome Overlay (Unlocks Audio Cleanly) -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-heart" aria-hidden="true">&#10084;</div>
+      <p id="welcome-kicker" class="welcome-kicker">A Special Surprise</p>
+      <h1 id="welcome-title" class="welcome-title">For My Dearest <span>Sejal</span></h1>
+      <p id="welcome-sub" class="welcome-sub">Crafted with all my love &mdash; Ankush</p>
+      <div class="welcome-actions">
+        <button id="enter-with-music-btn" class="btn btn-primary btn-shine" type="button">
+          Open With Music &#9835;
+        </button>
+        <button id="enter-silent-btn" class="btn btn-ghost" type="button">
+          Enter Silently
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Slide Stepper -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#slide-0" id="brand-logo" class="brand" data-slide-jump="0">S <span>&hearts;</span> A</a>
+
+      <nav class="slide-stepper" aria-label="Chapter progress">
+        <button class="step-dot active" type="button" data-slide-jump="0" aria-label="Slide 1: Welcome">
+          <span>1</span><small>Intro</small>
+        </button>
+        <button class="step-dot" type="button" data-slide-jump="1" aria-label="Slide 2: Countdown">
+          <span>2</span><small>Countdown</small>
+        </button>
+        <button class="step-dot" type="button" data-slide-jump="2" aria-label="Slide 3: Memories">
+          <span>3</span><small>Memories</small>
+        </button>
+        <button class="step-dot" type="button" data-slide-jump="3" aria-label="Slide 4: Letter">
+          <span>4</span><small>Letter</small>
+        </button>
+        <button class="step-dot" type="button" data-slide-jump="4" aria-label="Slide 5: Gift">
+          <span>5</span><small>Gift</small>
+        </button>
+        <button class="step-dot" type="button" data-slide-jump="5" aria-label="Slide 6: Finale">
+          <span>6</span><small>Forever</small>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="music-player" aria-label="Background music player">
+          <audio id="bg-audio" loop preload="none"></audio>
+          <button id="music-toggle-btn" class="music-btn" type="button" aria-label="Play background music">
+            <span id="music-icon" class="music-icon">&#9654;</span>
+          </button>
+          <div class="music-meta">
+            <span id="music-status" class="music-status">Play Song</span>
+            <span id="music-sub" class="music-sub">Music Box</span>
+          </div>
+          <div id="eq-bars" class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <span id="slide-counter" class="slide-counter">01 / 06</span>
+        <a href="./admin.html" class="admin-link" title="Admin Panel" aria-label="Open Admin Panel">
+          &#9881; <span>Admin</span>
+        </a>
+      </div>
+    </div>
+    <div class="top-progress-track" aria-hidden="true">
+      <div id="top-progress-fill" class="top-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Slide-by-Slide Main Stage -->
+  <main id="slides-viewport" class="slides-viewport">
+    <!-- SLIDE 1: HERO + HEART COLLECT CHALLENGE -->
+    <section class="slide active" data-slide="0" id="slide-0" aria-label="Welcome">
+      <div class="slide-inner hero-slide">
+        <div class="hero-halo" aria-hidden="true"></div>
+        <span id="hero-badge" class="pill-badge">Made For Sejal &bull; By Ankush</span>
+        <h1 class="hero-title">
+          <span id="hero-title-prefix">Happy Birthday,</span>
+          <span id="hero-her-name" class="script-accent">Sejal</span>
+        </h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          In a universe of endless stars, you are my favorite light. Every moment with you feels like midnight velvet &amp; rose petals.
+        </p>
+
+        <!-- Challenge 1 -->
+        <div class="challenge-card" id="challenge-0">
+          <div class="challenge-head">
+            <span class="challenge-tag">Chapter 1 Unlock</span>
+            <span id="c0-progress" class="challenge-status">0 / 3 Hearts</span>
+          </div>
+          <p id="c0-prompt" class="challenge-prompt">
+            Tap the glowing heart lock <strong>3 times</strong> to begin your birthday journey!
+          </p>
+          <div class="challenge-actions">
+            <button id="c0-tap-btn" class="heart-lock-btn" type="button" aria-label="Tap heart lock">
+              <span class="heart-lock-icon">&hearts;</span>
+              <span class="heart-lock-label">Send Love</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: COUNTDOWN + LOVE QUIZ CHALLENGE -->
+    <section class="slide" data-slide="1" id="slide-1" aria-label="Birthday Countdown">
+      <div class="slide-inner">
+        <div class="section-heading">
+          <span id="countdown-tag" class="section-tag">Counting Every Heartbeat</span>
+          <h2 id="countdown-heading">Birthday Countdown</h2>
+          <p id="countdown-subtitle">Every second brings us closer to celebrating you, Sejal.</p>
+        </div>
+
+        <div id="countdown-grid" class="countdown-grid" role="timer" aria-live="polite">
+          <div class="time-card">
+            <span id="days" class="time-value">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-card">
+            <span id="hours" class="time-value">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-card">
+            <span id="minutes" class="time-value">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-card">
+            <span id="seconds" class="time-value">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+
+        <div id="birthday-banner" class="birthday-banner hidden">
+          <h3 id="banner-title">&#127881; It&rsquo;s Your Special Day, Sejal! &#127881;</h3>
+          <p id="banner-message">
+            Happy Birthday, my love! May today wrap you in as much warmth, laughter, and magic as you bring into my life every single day.
+          </p>
+        </div>
+
+        <div class="countdown-controls">
+          <button id="celebrate-toggle-btn" class="btn btn-ghost btn-sm" type="button">
+            Preview Birthday Celebration &#10024;
+          </button>
+        </div>
+
+        <!-- Challenge 2: Quiz -->
+        <div class="challenge-card" id="challenge-1">
+          <div class="challenge-head">
+            <span class="challenge-tag">Chapter 2 Challenge</span>
+            <span id="c1-status" class="challenge-status">Locked</span>
+          </div>
+          <p id="c1-prompt" class="challenge-prompt">Quick Love Check: What makes Ankush smile the fastest?</p>
+          <div id="c1-options" class="quiz-options"></div>
+          <p id="c1-feedback" class="challenge-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PHOTO GALLERY + MEMORY CHECK CHALLENGE -->
+    <section class="slide" data-slide="2" id="slide-2" aria-label="Our Favorite Memories">
+      <div class="slide-inner wide">
+        <div class="section-heading">
+          <span id="gallery-tag" class="section-tag">Captured Forever</span>
+          <h2 id="gallery-heading">Our Favorite Memories</h2>
+          <p id="gallery-subtitle">Click any frame to admire the memory up close.</p>
+        </div>
+
+        <!-- Challenge 3 Banner -->
+        <div class="challenge-card compact" id="challenge-2">
+          <div class="challenge-head">
+            <span class="challenge-tag">Chapter 3 Challenge</span>
+            <span id="c2-progress" class="challenge-status">0 / 2 Admired</span>
+          </div>
+          <p id="c2-prompt" class="challenge-prompt">
+            Open and admire at least <strong>2 memories</strong> below to unlock Ankush&rsquo;s love letter!
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LOVE LETTER + WAX SEAL CHALLENGE -->
+    <section class="slide" data-slide="3" id="slide-3" aria-label="Love Letter">
+      <div class="slide-inner">
+        <div class="section-heading">
+          <span id="letter-tag" class="section-tag">From My Heart</span>
+          <h2 id="letter-heading">A Letter For Sejal</h2>
+          <p id="letter-subtitle">Break the wax seal to unfold my birthday letter to you.</p>
+        </div>
+
+        <div class="envelope-stage">
+          <div class="envelope-wrapper">
+            <div class="envelope-closed" id="envelope-closed">
+              <div class="envelope-flap"></div>
+              <div class="envelope-body">
+                <p class="envelope-to">To: <span id="env-to-name">Sejal</span></p>
+                <p class="envelope-from">From: <span id="env-from-name">Ankush</span></p>
+              </div>
+              <button id="open-letter-btn" class="wax-seal" type="button" aria-label="Open love letter">
+                <span>&hearts;</span>
+                <small>Tap Seal</small>
+              </button>
+            </div>
+
+            <article id="letter-paper" class="letter-paper hidden" aria-live="polite">
+              <div class="letter-header">
+                <span id="letter-header-date" class="letter-date">With All My Love</span>
+                <button id="close-letter-btn" class="letter-close" type="button">
+                  Fold Letter
+                </button>
+              </div>
+              <h3 id="letter-salutation" class="letter-salutation">My Dearest Sejal,</h3>
+              <div id="letter-body" class="letter-body"></div>
+              <div class="letter-signoff">
+                <p id="letter-signoff-text">Forever yours,</p>
+                <span id="letter-signature" class="signature">Ankush</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="challenge-inline-status">
+          <span id="c3-status" class="challenge-pill">Tap the wax seal above to read &amp; unlock the Gift Box</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: GIFT BOX SURPRISE -->
+    <section class="slide" data-slide="4" id="slide-4" aria-label="Birthday Gift Surprise">
+      <div class="slide-inner">
+        <div class="section-heading">
+          <span id="gift-tag" class="section-tag">Make A Wish</span>
+          <h2 id="gift-heading">Your Birthday Surprise</h2>
+          <p id="gift-subtitle">Tap the gift box to unwrap what I saved for you.</p>
+        </div>
+
+        <div class="gift-stage">
+          <button
+            id="gift-box-btn"
+            class="gift-box"
+            type="button"
+            aria-expanded="false"
+            aria-controls="gift-reveal"
+          >
+            <div class="gift-glow" aria-hidden="true"></div>
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </div>
+            </div>
+            <div class="gift-base">
+              <div class="ribbon-vertical"></div>
+              <div class="ribbon-horizontal"></div>
+            </div>
+            <span class="gift-hint">Tap to Unwrap</span>
+          </button>
+
+          <div id="gift-reveal" class="gift-reveal hidden" aria-live="polite">
+            <div class="gift-card">
+              <span id="gift-badge" class="gift-badge">VIP Birthday Pass</span>
+              <h3 id="gift-title">One Magical Date Night</h3>
+              <p id="gift-message"></p>
+              <div class="gift-card-actions">
+                <button id="next-surprise-btn" class="btn btn-primary btn-sm btn-shine" type="button">
+                  Reveal Another Wish &#10024;
+                </button>
+                <button id="reset-gift-btn" class="btn btn-ghost btn-sm" type="button">
+                  Wrap Again
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="challenge-inline-status">
+          <span id="c4-status" class="challenge-pill">Unwrap the gift box to unlock the Final Chapter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: GRAND FINALE -->
+    <section class="slide" data-slide="5" id="slide-5" aria-label="Grand Finale">
+      <div class="slide-inner finale-slide">
+        <div class="finale-heart-ring" aria-hidden="true">&hearts;</div>
+        <span id="finale-tag" class="section-tag">Chapter Complete</span>
+        <h2 id="finale-heading" class="finale-title">Happy Birthday, My Forever</h2>
+        <p id="finale-message" class="finale-message">
+          You unlocked every chapter, Sejal — just like you unlocked every corner of my heart.
+        </p>
+
+        <div class="finale-stats">
+          <div class="stat-pill">
+            <strong id="stat-photos">6</strong>
+            <span>Memories</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="stat-surprises">4</strong>
+            <span>Wishes</span>
+          </div>
+          <div class="stat-pill">
+            <strong>&infin;</strong>
+            <span>Love From <span id="stat-author">Ankush</span></span>
+          </div>
+        </div>
+
+        <div class="finale-actions">
+          <button id="finale-celebrate-btn" class="btn btn-primary btn-shine" type="button">
+            Celebrate With Confetti &#127881;
+          </button>
+          <button id="replay-journey-btn" class="btn btn-outline" type="button">
+            Replay From Beginning &#8634;
+          </button>
+        </div>
+
+        <p class="finale-footer">
+          Made with <span class="footer-heart">&hearts;</span> by <strong id="footer-my-name">Ankush</strong> for <strong id="footer-her-name">Sejal</strong>
+          &bull; <span id="finale-footer-note" class="script-inline">Forever &amp; Always</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Slide Navigation Bar -->
+  <footer class="slide-nav-bar" aria-label="Slide controls">
+    <button id="prev-slide-btn" class="btn btn-ghost btn-sm" type="button" disabled>
+      &#8592; Previous
+    </button>
+    <div id="nav-gate-hint" class="nav-gate-hint">
+      Complete this chapter&rsquo;s challenge to unlock Next
+    </div>
+    <button id="next-slide-btn" class="btn btn-primary btn-sm btn-shine" type="button" disabled>
+      Next Chapter &#8594;
+    </button>
+  </footer>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous photo">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lightbox-date" class="photo-date"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <script src="./data/site-config.js"></script>
+  <script src="./store.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
